@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0b1922;color:#eef5f8;font:14px system-ui;--accent:#8febdf}
+body{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 5vw;border-bottom:1px solid #2b424e;font:12px ui-monospace,monospace}
+header a{letter-spacing:.24em;text-decoration:none;color:inherit}
+header span{color:#b8ccd5}
+main{max-width:1380px;margin:auto;padding:24px 4vw}
+h1{font:normal clamp(31px,4vw,54px)/1.08 Georgia;margin:0 0 8px}
+p{margin:0 0 14px;line-height:1.5}
+.intro,.method,.sources{color:#c1d4dc}
+.views{display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;border:1px solid #45636f;border-radius:9px;background:#122630}
+canvas{position:absolute;width:100%;height:100%;inset:0}
+.panel{aspect-ratio:16/9;z-index:1;padding:13px 16px;pointer-events:none;background:linear-gradient(#07151fe3,transparent 58%)}
+.panel+.panel{border-left:1px solid #6b8593}
+h2{margin:0 0 4px;font-size:20px}
+h2 span{margin-left:5px;color:#bfd6df;font-size:12px;font-weight:400}
+.reading{display:block;color:#edf9fa;font-size:14px;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
+.reading strong{color:var(--accent);font-size:20px}
+.controls{display:flex;align-items:center;gap:12px;margin:14px 0}
+button{padding:8px 12px;border:1px solid #52707d;border-radius:5px;background:#112c38;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+#play{background:var(--accent);color:#092421;border-color:transparent;font-weight:650}
+button:disabled{opacity:.55}
+.controls label{margin-left:10px;white-space:nowrap}
+#hour-label{color:var(--accent);margin-left:5px}
+#hour{flex:1;min-width:40px;accent-color:var(--accent)}
+.method,.sources{font-size:12px}
+.sources a{color:var(--accent)}
+.ramp{display:inline-block;width:55px;height:4px;margin-right:5px;vertical-align:middle;border-radius:4px;background:linear-gradient(90deg,#1768a6,#26efcd,#ffa254)}
+#status:empty{display:none}
+@media(max-width:720px){
+  .views{grid-template-columns:1fr}
+  .panel+.panel{border-left:0;border-top:1px solid #6b8593}
+  .controls{flex-wrap:wrap}
+  .controls label{margin-left:0}
+  #hour{min-width:24%}
+}

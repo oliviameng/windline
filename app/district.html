@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windline · Financial District</title>
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="explore.css?v=9">
+<main>
+  <canvas id="map" tabindex="0" aria-label="Explore downtown San Francisco. Drag to rotate, scroll to zoom or use the view buttons."></canvas>
+  <header>
+    <strong><svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><path d="M1 6Q8 1 18 5T35 4 M1 13Q8 8 18 12T35 11 M1 20Q8 15 18 19T35 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><a href="index.html" style="text-decoration:none;color:inherit">← Bay</a></strong>
+    <div id="presets"><button id="blocks">Blocks</button><button id="sky">Skyline</button><button id="street">Street</button><button id="above">Overhead</button></div>
+    <div><button id="focusView">Focus</button><button id="about" aria-label="Data and method">Data &amp; method ↗</button></div>
+  </header>
+  <aside>
+    <div class="cap">SAN FRANCISCO &nbsp; / &nbsp; CALIFORNIA</div>
+    <h1>Financial District</h1>
+    <div class="location">Montgomery Street · Transamerica Pyramid</div>
+    <button id="fly">▷ &nbsp; Fly along Montgomery</button>
+  </aside>
+  <nav aria-label="Camera controls">
+    <span id="compass">↑<small>N</small></span>
+    <div><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button></div>
+    <small>Rotate</small>
+    <div><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+    <small>Zoom</small>
+    <button id="home">Reset</button>
+  </nav>
+  <div id="status"><span id="mode"></span> · 10 m model &nbsp; <i></i> Slower → faster</div>
+  <div id="tip">Drag to rotate · Scroll to zoom · Arrow keys to move</div>
+  <div id="error" hidden>3D rendering requires WebGL 2. <a href="plan.html">Open the plan view</a></div>
+  <section>
+    <button id="play" aria-label="Pause motion"></button>
+    <div class="source">
+      <label for="time">SFO REPLAY &nbsp; / &nbsp; <span id="stamp"></span></label>
+      <div id="values"></div>
+      <div id="comparison"></div>
+    </div>
+    <div id="history">
+      <div id="moments"><button id="earlier">Same direction</button><button id="peak">Week peak</button><button id="latest">Last report</button></div>
+      <div id="graph"><canvas id="chart" aria-label="Seven days at SFO. Cyan sustained speed and amber gusts, plotted by report time."></canvas>
+      <input type="range" id="time" min="0" step="1" aria-label="Select archived SFO report"></div>
+      <div id="dates"></div>
+    </div>
+    <div class="adjust">
+      <label for="angle">Wind from <output id="deg"></output></label>
+      <input type="range" id="angle" min="0" max="359" step="1">
+      <button id="restore">Use SFO direction</button>
+    </div>
+  </section>
+  <dialog id="info">
+    <button id="close" aria-label="Close">×</button>
+    <div class="cap">WINDLINE &nbsp; / &nbsp; SOURCES</div>
+    <h2>What drives the wind?</h2>
+    <p>The question here is how the same downtown blocks respond to different wind inputs. The selected SFO sustained speed and bearing drive the experiment. Gusts are airport observations only. The bearing slider can override the direction. The city has no street sensors in this replay.
+    </p><p id="coverage"></p><p>Week peak selects the strongest reported sustained wind. Earlier selects the closest earlier weaker report at the peak bearing. Last selects the last usable wind vector in this snapshot. Drag the chart to inspect reports. Cyan bars are sustained winds, amber marks are reported gusts. Missing gusts stay blank. Calm and variable reports count toward the median but are excluded from directional experiments.</p><p>Blender-generated trim, roof edges and structural ribs are illustrative.</p>
+    <p id="detail"></p><code id="raw"></code>
+    <p><a id="link" target="_blank" rel="noopener">NOAA Aviation Weather Center</a> · Archived KSFO METAR and SPECI reports. The source link is a rolling feed.</p>
+    <p><a href="https://data.sf.gov/d/ynuv-fyni" target="_blank" rel="noopener">DataSF building footprints</a> · PDDL. Historical footprints extruded to median heights. Flat terrain, simplified roofs. Buildings reaching 10 m block the horizontal slice.</p>
+    <p><a href="https://data.sf.gov/d/3psu-pn9h">DataSF street centerlines</a> guide the street texture. Facades, lighting, and road markings are illustrative. The Transamerica Pyramid has a simplified silhouette using its <a href="https://commissions.sfplanning.org/cpcpackets/2011.0409info.pdf#page=58">853 ft height</a>. The experiment uses its ground footprint.</p>
+    <p>The cyan trails follow a simplified two-dimensional potential flow calculation. The solver scales its unit-flow field by SFO speed. Faster inputs advance the trail pulses faster. Blue fades to cyan and then amber as modeled speed increases. These colors have no safety meaning. This model omits turbulence, wakes, vertical flow and terrain. It cannot estimate local gusts or street safety.</p>
+    <p><a href="plan.html">Open the labeled 2D map and city locator</a></p>
+    <p>Educational research · Unvalidated urban model</p>
+  </dialog>
+</main>
+<script src="data.js"></script>
+<script src="flow.js"></script>
+<script src="streets.js"></script>
+<script src="detail.js"></script>
+<script src="week.js"></script>
+<script src="mesh.js?v=9"></script>
+<script src="scene.js?v=9"></script>
+<script src="explore.js?v=10"></script>
+</html>

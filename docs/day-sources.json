@@ -1,0 +1,46 @@
+[
+  {
+    "source": "9414290",
+    "sourceUrl": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261229%2008:00&end_date=20261230%2007:59&station=9414290&product=wind&units=metric&time_zone=gmt&application=Windline&format=json",
+    "fetchedAt": "2026-12-30T07:59:14.656700Z",
+    "rawRef": "f4b21b0c4894330a946843caa69fd68cf0c170037788efacf106b07e6186c4a2",
+    "http": 200,
+    "elapsedMs": 503,
+    "error": "",
+    "terms": "https://www.weather.gov/disclaimer/",
+    "run": "20261230T075914152960Z"
+  },
+  {
+    "source": "9414750",
+    "sourceUrl": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261229%2008:00&end_date=20261230%2007:59&station=9414750&product=wind&units=metric&time_zone=gmt&application=Windline&format=json",
+    "fetchedAt": "2026-12-30T07:59:15.091973Z",
+    "rawRef": "13add6ec2a0d06ef53cb8da3833940dad670e63f57c9ae5f829a3cb1f25363e3",
+    "http": 200,
+    "elapsedMs": 435,
+    "error": "",
+    "terms": "https://www.weather.gov/disclaimer/",
+    "run": "20261230T075914152960Z"
+  },
+  {
+    "source": "history-KSFO",
+    "sourceUrl": "https://aviationweather.gov/api/data/metar?ids=KSFO&format=json&hours=26",
+    "fetchedAt": "2026-12-30T08:05:08.888601Z",
+    "rawRef": "5d0c436782b3e100138b5f4a529f6ef6364a8d423f762cc9169ebb4d5a195793",
+    "http": 200,
+    "elapsedMs": 4900,
+    "error": "",
+    "terms": "https://www.weather.gov/disclaimer/",
+    "run": "20261230T080503988256Z"
+  },
+  {
+    "source": "9414311",
+    "sourceUrl": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261229%2008:00&end_date=20261230%2007:59&station=9414311&product=wind&units=metric&time_zone=gmt&application=Windline&format=json",
+    "fetchedAt": "2026-12-31T00:32:29.304759Z",
+    "rawRef": "09e04f1f7e5b20ff16fdedebff6881b8448fd67923a2a1192a675a90674236d3",
+    "http": 200,
+    "elapsedMs": 768,
+    "error": "",
+    "terms": "https://www.weather.gov/disclaimer/",
+    "run": "20261231T003228536601Z"
+  }
+]

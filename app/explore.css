@@ -1,0 +1,107 @@
+
+body{background:#526776}
+header{height:66px;background:#0b151bea}
+header strong{font-size:16px}
+#presets{display:flex;align-items:center;gap:18px;height:100%}
+#presets button{height:100%;border-bottom:2px solid transparent;color:#d4dbdd}
+#presets button.active{color:#fff;border-color:var(--aqua)}
+canvas:focus{outline:0}
+canvas:focus-visible{outline:2px solid var(--aqua);outline-offset:-3px}
+aside{top:66px;padding:4vh 12vw 100px 3.5vw;background:radial-gradient(ellipse at top left,#07131beb,transparent 74%)}
+h1{font-size:clamp(36px,4.4vw,72px);margin:10px 0}
+.location{font-size:14px}
+#fly{pointer-events:auto;margin-top:18px;padding:11px 17px;background:#0d191fca;border:1px solid #cffafe99;border-radius:24px}
+#fly:hover{background:#0d191f}
+nav{top:23%;right:2.6%;background:#0b171fdd;padding:10px 4px}
+nav button{width:auto;border:0;font-size:21px;padding:6px 9px}
+nav small{font:11px system-ui;margin-bottom:8px}
+#compass{display:grid;text-align:center;color:var(--aqua);font-size:24px;margin:4px 0 12px;line-height:1}
+#compass small{margin:0;color:inherit}
+#home{font-size:12px;border-top:1px solid var(--edge);width:100%;padding-top:11px}
+#tip,#status{bottom:calc(4% + 123px);background:#08151cd9;color:#e4e9eb;border-radius:6px;font:12px system-ui;padding:7px 12px;text-shadow:none}
+#tip{left:auto;right:4%;transform:none}
+#status{position:absolute;left:4%;display:flex;align-items:center;gap:4px}
+#status i{width:27px;margin-right:5px}
+#status b{color:#9bffff}
+section{width:92%;background:#0b151bef;box-shadow:0 4px 20px #0003}
+.focus #presets,.focus #status{display:none}
+#error{position:absolute;top:45%;left:15%;padding:30px;background:#08151c}
+@media(max-width:940px){
+#tip{display:none}
+#presets{gap:0}
+}
+@media(max-width:760px){
+header{height:54px}
+header strong{font-size:12px}
+#presets{position:absolute;top:54px;height:40px;left:0;right:0;justify-content:center;background:#0b151be0}
+aside{top:94px;padding:16px 16px 50px}
+h1{font-size:34px}
+nav{top:36%;right:10px;padding:4px}
+nav button{padding:4px 6px}
+section{bottom:10px;padding:10px;gap:5px}
+#status{bottom:188px;font-size:11px}
+#fly{margin-top:10px}
+#values{margin:5px 0}
+.location{font-size:12px}
+}
+@media(max-height:640px){
+aside{padding-top:10px}
+h1{font-size:30px}
+.location,.cap,#tip{display:none}
+nav{top:20%}
+#compass{display:none}
+}
+section{gap:20px;padding:15px 22px;background:#09141cf5}
+.source{flex:0 0 252px}
+#values{display:flex;align-items:baseline;gap:15px;margin:5px 0}
+#values b{font:500 31px system-ui;letter-spacing:-.04em}
+#values span{font:15px system-ui}
+#comparison,#dates{font-size:12px;color:#c0d3d9}
+#history{flex:1;min-width:0}
+#moments{display:flex;justify-content:space-between;gap:4px}
+#moments button{font-size:12px;padding:4px 8px;border:1px solid var(--edge);border-radius:5px}
+#moments button[aria-pressed=true]{background:#b2eeec;color:#07141c}
+#graph{position:relative;height:46px;margin:4px 0;border-bottom:1px solid var(--edge)}
+#chart{pointer-events:none}
+#time{position:absolute;inset:0;height:100%;appearance:none;background:none}
+#time::-webkit-slider-thumb{appearance:none;width:3px;height:46px;background:white;box-shadow:0 0 6px #fff}
+#time::-moz-range-thumb{width:3px;height:44px;background:white;border:0}
+#dates{text-align:center;font:11px ui-monospace,monospace}
+.adjust{flex:0 1 21%}
+#status,#tip{bottom:calc(4% + 143px)}
+#status i{background:linear-gradient(90deg,#227ca5,#00f4ff,#ff983c);width:48px}
+@media(max-width:1040px){
+section{gap:12px;padding:12px}
+.adjust{padding-left:12px;flex-basis:17%}
+#moments button{font-size:11px;padding:4px}
+.source{flex-basis:226px}
+.source label{font-size:10px}
+}
+@media(max-width:840px){
+section{display:grid;grid-template-columns:36px 1fr;gap:6px;bottom:9px}
+#history,.adjust{grid-column:1/3}
+.adjust{display:flex;align-items:center;gap:10px;padding:0;border:0}
+.adjust label,#restore{white-space:nowrap}
+output{float:none}
+#angle{margin:0;min-width:32px}
+#graph{height:32px}
+#time::-webkit-slider-thumb{height:32px}
+#values b{font-size:22px}
+#values{margin:0}
+#status{bottom:227px;font-size:10px;gap:2px}
+#play{width:34px;height:34px}
+nav{top:33%}
+}
+@media(max-height:690px) and (max-width:840px){
+nav{top:16%;display:grid;grid-template-columns:auto auto}
+nav small,#compass,#status{display:none}
+nav #home{grid-column:1/3}
+}
+
+@media(max-width:480px){
+#about{font-size:0}
+#about::after{content:'Data ↗';font-size:12px}
+#moments button{padding:4px;font-size:11px}
+#presets button{padding-inline:8px}
+#status{bottom:205px}
+}

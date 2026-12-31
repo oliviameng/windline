@@ -1,0 +1,14 @@
+data/raw/*
+data/runs/
+data/*.sqlite*
+__pycache__/
+.env
+.DS_Store
+data/bay/
+!data/raw/f4b21b0c4894330a946843caa69fd68cf0c170037788efacf106b07e6186c4a2
+!data/raw/13add6ec2a0d06ef53cb8da3833940dad670e63f57c9ae5f829a3cb1f25363e3
+!data/raw/5d0c436782b3e100138b5f4a529f6ef6364a8d423f762cc9169ebb4d5a195793
+!data/raw/09e04f1f7e5b20ff16fdedebff6881b8448fd67923a2a1192a675a90674236d3
+
+# Local video exports
+*.mp4

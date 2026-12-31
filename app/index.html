@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windline · Explore San Francisco’s wind in 3D</title>
+<meta property="og:title" content="Windline · San Francisco in 3D">
+<meta property="og:description" content="Explore the December 29 storm in an interactive 3D replay driven by archived wind observations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oliviameng.github.io/windline/">
+<meta property="og:image" content="https://oliviameng.github.io/windline/app/windline-cover.jpg">
+<meta property="og:image:alt" content="Modeled wind ridges around San Francisco’s Transamerica Pyramid">
+<meta name="description" content="Explore a San Francisco storm in 3D. Fly past the Bay Bridge and city landmarks as archived observations drive the modeled wind.">
+<link rel="stylesheet" href="bay.css?v=17">
+<body class="flying">
+<header><strong>≋ WINDLINE</strong><button id="view" disabled>Bay map</button><button id="about">Data</button></header>
+<main>
+<div id="theater" aria-busy="true">
+<div id="scene-loading" role="status">Loading the 3D city…</div>
+<noscript><p class="static-note">Enable JavaScript to use the interactive map.</p></noscript>
+<canvas id="flight" tabindex="0" aria-label="Interactive 3D map of San Francisco. Drag or use arrow keys to look around. Scroll, pinch, or press plus or minus to zoom."></canvas>
+<div id="landmarks" aria-label="Wind and landmark labels"><span id="strong-wind" hidden>⚠ Strong modeled wind</span></div>
+<div id="title"><div class="eyebrow">STORM REPLAY &nbsp; / &nbsp; DEC 29, 2026 · PST</div>
+<h1 id="place">San Francisco</h1>
+<div id="landmark-context" hidden></div><div id="instrument"></div><div id="conditions"></div>
+<div id="hero-actions">
+  <button id="tour">▶ Fly the day</button>
+  <button id="fly" title="Fly with the current wind reading">▶ Fly route</button>
+</div>
+<button id="compare"></button></div>
+<div id="pilot">
+<div id="model"></div>
+<div id="route"><input id="path" type="range" min="0" max="1000" value="0" aria-label="Flight position"></div>
+<div id="camera-controls">
+  <button id="overview" hidden>Back to flight</button>
+  <button id="zoom-out" aria-label="Zoom out" disabled>−</button>
+  <button id="zoom-in" aria-label="Zoom in">+</button>
+  <button id="look">Reset view</button>
+</div>
+<div id="stops"><button data-u="0">Bay Bridge</button><button data-u="565">Wind terrain</button></div>
+</div>
+</div>
+<div id="map">
+<canvas id="bay" aria-label="San Francisco to Oakland, with the Bay Bridge highlighted. Select a station below to inspect measured wind."></canvas>
+<button id="bridge">Bay Bridge ↗</button><div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
+<div id="credit"><a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://openmaptiles.org">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+</div>
+<article>
+<div class="eyebrow">REPLAY &nbsp; / &nbsp; DEC 29, 2026 · PST</div>
+<h1>San Francisco Bay</h1>
+<div id="tabs" aria-label="Weather stations"></div>
+<div id="reading"><div><span id="speed"></span> mph <small>sustained</small></div><div><b id="gust"></b><small>gust</small></div><div><b id="from"></b><small>wind from</small></div></div>
+<div id="weather"></div>
+<div id="peaks"></div>
+<div class="explain">Longer arrows show stronger wind. Gold arrows mark peak wind. The gold line traces the Bay Bridge. No bridge sensor is shown.</div>
+</article>
+</main>
+<footer>
+<div id="controls"><button id="run">▶ Play day</button><time id="clock"></time><div class="key">━ Wind &nbsp; <em>● Gust</em> &nbsp; mph</div></div>
+<div id="plot"><canvas id="series"></canvas><input aria-label="Report time" type="range" id="scrub" min="0"></div>
+<div id="axis"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span></div>
+</footer>
+<dialog id="info"><button id="close">Close</button><h2>Storm replay</h2>
+<p>The 3D flight uses the selected station speed and direction as a uniform visual reference over the Bay. Downtown, a steady horizontal potential flow model at 10 m deflects that input around building footprints. A single 8 m grid connects Nob Hill, downtown and the waterfront, using archived building footprints on flat ground. The amber marker identifies the strongest visible sampled wind at or above 23 m/s in the model. Its position is approximate and it is not a weather alert. Shoreline and hill terrain effects are outside the model. Applying a peak as a steady input is an experiment. Neither view measures local wind or predicts gusts, turbulence or safety. Select a different station in Bay map. Drag to look around. Scroll or pinch to zoom, or move along the route with the flight position slider. Fly the day passes the Ferry Building, Transamerica Pyramid, Montgomery Street and the Fairmont in one flight. With SFO selected, the replay briefly showcases the separately timed peak wind between hourly reports. The peak is an instantaneous observation, and its extra screen time is for comparison. Play day advances time independently.</p>
+<p>Western suspension spans follow mapped I-80 with approximate structures. The skyline uses historical <a href="https://data.sf.gov/d/ynuv-fyni">DataSF</a> median heights on flat ground. Surrounding buildings under 12 m are omitted. Lighting, water, windows and sky are illustrative. <a href="district.html">Explore the weekly district model and methods ↗</a></p>
+<p id="record"></p><code id="raw"></code>
+<p>December 29, 2026 Pacific time. The chart plots observed speeds and reported gusts at their actual report times. The diamond marks the strongest peak wind remark at SFO or highest reported waterfront gust. Select the SFO peak to see the separate wind measurement in the later report’s remarks. Missing gusts stay blank.</p>
+<p>The flight’s hourly replay uses routine SFO reports at 56 minutes past each hour. Waterfront playback uses the final reading in each hour. Scrubbing also allows special reports and the SFO peak. Higher ridges and colors from blue through turquoise to amber show increasing modeled speed at 10 m. The surface is smoothed and compressed at high speeds. Moving highlights illustrate flow. The raised surface is a visual scale, not the physical depth of moving air. Short transitions interpolate the input vector for display only. The regional map steps through all reports. Report spacing varies. The map shows each station’s most recent available observation at or before the selected time, up to 60 minutes old. Arrows point downwind. Pulses illustrate speed at each sensor. No regional wind field or bridge conditions are inferred.</p>
+<p>NOAA CO-OPS supplies six-minute waterfront observations. NOAA Aviation Weather Center provides KSFO METAR and SPECI reports. Temperature, visibility and weather codes come from SFO only. Station siting, height and reporting intervals differ. Sensor heights have not been verified. These are archived reports for research, with no automatic refresh.</p>
+<div id="sources"></div><a href="https://www.weather.gov/media/asos/aum-toc.pdf">NOAA peak wind definitions</a></dialog>
+<script src="spans.js"></script><script src="day.js?v=34"></script><script src="station-day.js"></script><script src="bay.js?v=13"></script>
+<script src="data.js"></script><script src="skyline.js"></script><script src="streets.js"></script>
+<script src="detail.js"></script><script src="flow.js?v=3"></script><script src="crossing.js"></script>
+<script src="mesh.js?v=13"></script><script src="relief.js?v=7"></script><script src="scene.js?v=20"></script><script src="route.js?v=7"></script><script src="landmarks.js?v=3"></script><script src="flight.js?v=21"></script>
+</body>
+</html>

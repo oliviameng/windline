@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windline · Financial District</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <canvas id="map" aria-label="Financial District building model with directional flow. Drag to orbit, shift-drag to pan, scroll to zoom."></canvas>
+  <header>
+    <strong><svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><path d="M1 6Q8 1 18 5T35 4 M1 13Q8 8 18 12T35 11 M1 20Q8 15 18 19T35 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>WINDLINE</strong>
+    <span>City experiment &nbsp; / &nbsp; 10 m slice</span>
+    <div><button id="focusView" aria-pressed="false">Focus</button><button id="about">Data &amp; method &nbsp; ↗</button></div>
+  </header>
+  <aside>
+    <div class="cap">SAN FRANCISCO &nbsp; / &nbsp; CALIFORNIA</div>
+    <h1>Financial District</h1>
+    <div class="address">Montgomery &amp; Washington</div>
+    <div class="reading">Wind from <b id="bearing"></b></div>
+    <div id="mode"></div>
+    <div class="legend"><i></i>Relative flow &nbsp; · &nbsp; slower to faster</div>
+    <small>Idealized flow · 10 m above ground</small>
+  </aside>
+  <button id="locator" title="Return to the Financial District" aria-label="Recenter on the Financial District in northeast San Francisco">
+    <img src="locator.png" alt=""><span>San Francisco</span><em></em>
+  </button>
+  <nav>
+    <button id="north" title="Orient north up" aria-label="Orient north up"><span id="arrow">↑</span>N</button>
+    <button id="plus" aria-label="Zoom in">+</button>
+    <button id="minus" aria-label="Zoom out">−</button>
+    <button id="view">Top view</button>
+    <button id="home">Reset</button>
+  </nav>
+  <div id="tip">Drag to orbit &nbsp; · &nbsp; Shift + drag to pan &nbsp; · &nbsp; Scroll to zoom</div>
+  <section>
+    <button id="play" aria-label="Pause motion"></button>
+    <div class="source">
+      <label for="time">SFO observation &nbsp; · &nbsp; <span id="stamp"></span></label>
+      <div id="values"></div>
+      <input type="range" id="time" min="0" step="1" aria-label="Select archived SFO report">
+    </div>
+    <div class="adjust">
+      <label for="angle">Experiment direction <output id="deg"></output></label>
+      <input type="range" id="angle" min="0" max="359" step="1">
+      <button id="restore">Use SFO direction</button>
+    </div>
+  </section>
+  <dialog id="info">
+    <button id="close" aria-label="Close">×</button>
+    <div class="cap">WINDLINE &nbsp; / &nbsp; SOURCES</div>
+    <h2>What drives the wind?</h2>
+    <p>Only the direction comes from the selected airport report. Moving the direction slider replaces it with your own bearing. The timestamp slider steps through available reports, with uneven time intervals.</p>
+    <p id="detail"></p><code id="raw"></code>
+    <p><a id="link" target="_blank" rel="noopener">NOAA Aviation Weather Center</a> · Archived KSFO METAR and SPECI reports. The source link is a rolling feed.</p>
+    <p><a href="https://data.sf.gov/d/ynuv-fyni" target="_blank" rel="noopener">DataSF building footprints</a> · PDDL. Historical footprints extruded to median heights. Flat terrain, simplified roofs. Buildings reaching 10 m block the horizontal slice.</p>
+    <p><a href="https://data.sf.gov/d/3psu-pn9h">DataSF street centerlines</a> anchor the labels and north-up locator. The amber marker identifies the study area. The Transamerica Pyramid has a simplified silhouette using its <a href="https://commissions.sfplanning.org/cpcpackets/2011.0409info.pdf#page=58">853 ft height</a>. The experiment uses its ground footprint.</p>
+    <p>The cyan trails follow a simplified two-dimensional potential flow calculation. Brighter strokes indicate faster flow relative to uniform inflow. Motion is time-scaled. This model omits turbulence, wakes, vertical flow and terrain. It cannot estimate local gusts or street safety.</p>
+    <p>Educational research · Unvalidated urban model</p>
+  </dialog>
+</main>
+<script src="data.js"></script>
+<script src="flow.js"></script>
+<script src="geography.js"></script>
+<script src="city.js"></script>
+</html>
