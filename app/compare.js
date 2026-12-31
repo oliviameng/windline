@@ -100,14 +100,21 @@
   hold.onclick=()=>begin('hour')
   slider.oninput=()=>{stop();showHour(Number(slider.value));draw()}
 
+  function linkedHour(){
+    const state=readView(),value=state.has('hour')?Number(state.get('hour')):NaN
+    return Number.isInteger(value)&&value>=0&&value<pairs.length?value:hour
+  }
+  get('share').onclick=()=>{stop();shareView(get('share'),{hour},'Windline station comparison')}
+
   const atlas=new Image()
   atlas.src='bay.webp'
   atlas.decode().then(()=>{
     scene=createScene(gl,atlas)
     resize()
-    showHour(hour)
+    showHour(linkedHour())
     draw()
-    play.disabled=hold.disabled=slider.disabled=false
+    play.disabled=hold.disabled=slider.disabled=get('share').disabled=false
+    window.addEventListener('hashchange',()=>{stop();showHour(linkedHour());draw()})
     status.textContent=''
   }).catch(error=>{
     console.error(error)

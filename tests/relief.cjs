@@ -4,7 +4,7 @@ const reliefGrid=new Function(read('relief')+';return reliefGrid')()
 const n=16,m=2*(n-6)+1
 const mask=new Uint8Array(n*n).fill(1)
 const basis=Float32Array.from({length:n*n*4},(_,i)=>+(i%4===0||i%4===3))
-const {data,indices}=reliefGrid(n,4,mask,basis,[mask.map((_,i)=>i%n),mask.map((_,i)=>Math.floor(i/n))])
+const {data,indices}=reliefGrid(n,4,mask,basis,[Float32Array.from(mask,(_,i)=>Math.floor(i/n)),Float32Array.from(mask,(_,i)=>-(i%n))])
 assert.ok(data.every(Number.isFinite))
 assert.equal(indices.length,6*(m-1)**2)
 assert.ok(indices.every(i=>i<m*m))

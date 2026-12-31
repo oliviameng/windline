@@ -2,12 +2,23 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Windline · Pier 1 and SFO</title>
-<link rel="stylesheet" href="compare.css">
+<title>Windline · How the choice of station changes the model</title>
+<meta name="description" content="Compare modeled San Francisco wind from two NOAA stations, hour by hour, during the December 29, 2026 storm.">
+<meta property="og:title" content="Two weather stations, one storm wind model">
+<meta property="og:description" content="See how the modeled wind changes when the input comes from Pier 1 instead of SFO.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oliviameng.github.io/windline/app/compare.html">
+<meta property="og:image" content="https://oliviameng.github.io/windline/app/windline-cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Modeled wind around the Transamerica Pyramid, using SFO’s 60 mph peak as the input">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oliviameng.github.io/windline/app/compare.html">
+<link rel="stylesheet" href="compare.css?v=2">
 <header><a href="index.html" aria-label="Return to Windline">≋ WINDLINE</a><span>STORM REPLAY · DEC 29, 2026 · PST</span></header>
 <main>
-  <h1>Ferry Building wind comparison</h1>
-  <p class="intro">Same camera and wind scale. Each view uses a different station to drive the airflow model.</p>
+  <h1>How the choice of station changes the model</h1>
+  <p class="intro">Both views show the Ferry Building at the same hour. The left uses the wind reported at Pier 1, nearby. The right uses the wind reported at SFO airport. The difference shows how much this simplified model depends on its input. Neither view is measured street wind.</p>
   <div class="views" id="views">
     <canvas id="comparison" aria-label="Synchronized views of modeled airflow around the Ferry Building, driven by Pier 1 on the left or above, and SFO on the right or below."></canvas>
     <section class="panel">
@@ -24,14 +35,16 @@
     <button id="hold" disabled>Fly this hour</button>
     <label for="hour">Compare hour <output id="hour-label"></output></label>
     <input id="hour" type="range" min="0" max="23" value="17" disabled>
+    <button id="share" disabled>Share this hour</button>
   </section>
   <p id="status" role="status">Loading the Ferry Building scene…</p>
   <p class="method"><span class="ramp" aria-hidden="true"></span> Taller ridges and warmer colors show faster modeled wind. Compare the exact report times in each view. Pier 1 uses the latest reading at or before the SFO report, within six minutes. The panels show reported wind speeds, with gusts excluded from the model input.</p>
+  <p class="sources"><a href="index.html">Fly through the storm in 3D</a> · <a href="https://github.com/oliviameng/windline">Code by Olivia Meng</a></p>
   <p class="sources">Archived observations from <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9414311">NOAA CO-OPS Pier 1</a> and <a href="https://aviationweather.gov/data/metar/?id=KSFO">NOAA Aviation Weather Center SFO</a>. The model reuses city building footprints and flat ground. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
 </main>
-<script src="spans.js"></script><script src="day.js?v=34"></script><script src="station-day.js"></script>
+<script src="share.js"></script><script src="spans.js"></script><script src="day.js?v=34"></script><script src="station-day.js"></script>
 <script src="data.js"></script><script src="skyline.js"></script><script src="streets.js"></script>
-<script src="detail.js"></script><script src="flow.js?v=3"></script><script src="crossing.js"></script>
-<script src="mesh.js?v=13"></script><script src="relief.js?v=7"></script><script src="scene.js?v=20"></script>
-<script src="route.js?v=7"></script><script src="compare.js"></script>
+<script src="detail.js"></script><script src="airflow.js"></script><script src="flow.js?v=4"></script><script src="crossing.js"></script>
+<script src="mesh.js?v=13"></script><script src="relief.js?v=9"></script><script src="scene.js?v=21"></script>
+<script src="route.js?v=7"></script><script src="compare.js?v=2"></script>
 </html>

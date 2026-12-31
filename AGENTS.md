@@ -1,11 +1,11 @@
 # AGENTS.md — Windline
 
 ## Project goal and current scope
-Windline is Olivia Xiaodan Meng's independent open-source research experiment: a live, physics-grounded virtual wind tunnel for San Francisco, with regional weather, a small urban district and aviation/transportation context. Read `WINDLINE_HANDOFF.md` for mission, verified December 29, 2026 evidence, source inventory, milestones and acceptance gates. **Start with M0 only** unless Olivia authorizes progression. Snowline is a separate existing project; preserve it.
+Windline is Olivia Xiaodan Meng's independent open-source research experiment: a live, physics-grounded virtual wind tunnel for San Francisco, with regional weather, a small urban district and aviation/transportation context. Read `docs/METHODS.md` and `docs/M0.md` for methods, verified December 29, 2026 evidence and source inventory. **Start with M0 only** unless Olivia authorizes progression. Snowline is a separate existing project; preserve it.
 
 ## Operating rules
 - Inspect the existing repository, nested AGENTS.md and environment before editing. Preserve existing work, conventions, and tests. If empty, select the smallest viable implementation; explain major choices and avoid unnecessary dependencies.
-- Prioritize data acquisition, provenance, validation and repeatability over UI or speculative features. Start with the real P0 sources in the handoff; validate actual response bodies, not documentation alone. Archive the current event ASAP when access allows.
+- Prioritize data acquisition, provenance, validation and repeatability over UI or speculative features. Start with the real sources in `docs/M0.md`; validate actual response bodies, not documentation alone. Archive the current event ASAP when access allows.
 - Respect source terms, licensing, access controls, authentication, rate limits, cache guidelines, and network restrictions. Never bypass restrictions. No paid services, public deployment, remote repo creation/push, credential exposure, or employer data without explicit approval.
 - No fabricated meteorology, incidents, timestamps, geometry, measured velocities, operational statuses, CFD results or AI metrics. Captured data may be replayed only with a conspicuous REPLAY label; synthetic fixtures may exist exclusively in tests and must be unmistakably labeled. Never show fixtures as LIVE. If data access fails, expose failure, preserve last successful timestamp and state the blocker.
 - Keep research independent of Adobe: no proprietary data/tools, internal documents, implied endorsement, or unapproved use of employer resources.
@@ -27,7 +27,7 @@ Windline is Olivia Xiaodan Meng's independent open-source research experiment: a
 - Separate adapters, normalized records, cache/archive, physical calculations/models, AI and rendering. Maintain typed interfaces and small reproducible test fixtures. Avoid heavy data files in Git; include manifest/source/hash/license and reproducible download instructions.
 - Unit-test parsing, UTC conversion, missing data, wind vector conversion, projection, freshness, error handling, source-specific unit changes. Add opt-in network integration checks; make offline tests deterministic. Run tests/lint/build applicable to the repository after changes and report precise failures.
 - For M0, document per-source endpoint, response status, sample timestamps, record counts, actual lag/coverage, missingness, licensing and evidence of two sequential retrievals. If blocked, provide exact smoke-test commands and stop short of any live claim.
-- README and handoff status: maintain setup/run/test instructions, source attribution, scientific limitations, and what passed/failed. Use a reproducible UTC-timestamped report. Don't overwrite the handoff's historical observations.
+- README and docs: maintain setup/run/test instructions, source attribution, scientific limitations, and what passed/failed. Use a reproducible UTC-timestamped report. Don't overwrite historical observations.
 
 ## Experience and visual direction (after M0 signoff)
 - Map-first immersive scientific experience; graphite, architectural white geometry, cyan velocity particles, sparse amber emphasis. Real data over spectacle. Live, replay and controlled experiment modes must be visually distinct. Keep labels readable and avoid redundant copy/badges.

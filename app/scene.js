@@ -339,5 +339,5 @@ function createScene(gl,atlas=null) {
     }
     if(viewport)gl.disable(gl.SCISSOR_TEST)
   }
-  return {setWind,render,hotspots:relief?.hotspots}
+  return {setWind,render}
 }

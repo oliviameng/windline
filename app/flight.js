@@ -47,8 +47,7 @@
   zoomOut.onclick=()=>adjustZoom(1/1.4)
   zoomIn.onclick=()=>adjustZoom(1.4)
   backToRoute.onclick=()=>seek(u)
-  const warning=el('strong-wind')
-  function placeLandmarks(camera,lens,speed,bearing,overCity){
+  function placeLandmarks(camera,lens){
     const width=canvas.clientWidth,height=canvas.clientHeight
     const bounds=canvas.getBoundingClientRect()
     const occupied=[el('title').getBoundingClientRect(),el('pilot').getBoundingClientRect()]
@@ -80,8 +79,6 @@
       const position=landmark.id==='pyramid'?[-37.6,91.3,207]:landmark.target
       place(pin,project(position,95))
     }
-    const hot=overCity&&speed>=8&&scene.hotspots?.(speed,bearing,position=>project(position,91))
-    place(warning,hot)
   }
   function cameraDuringMove(destination,t){
     if(!move)return destination
@@ -133,6 +130,7 @@
     target=report
     transition=interval&&!reduce?performance.now():0
     const name=stationNames[current.meta.id]
+    windSource.value=current.meta.id
     const compass=['N','NE','E','SE','S','SW','W','NW']
     const source=compass[Math.round(report.d/45)%8]
     el('instrument').innerHTML='<b>'+mph(report.s)+' mph</b>'+name+(report.event?' peak':'')+' · from '+source+' '+report.d+'°'+(report.g==null?'':' · gust '+mph(report.g))
@@ -140,6 +138,14 @@
     el('title').classList.toggle('peak-report',!!report.event)
     el('compare').textContent=report.event?'◆ Recorded peak · '+time(report.t)+' PST':'◆ '+(highest.row.pk?'Peak wind ':'Max gust ')+mph(highest.speed)+' mph · '+time(highest.t)
     dirty=true
+  }
+  const windSource=el('wind-source').querySelector('select')
+  for(const [id,place] of [['KSFO','SFO airport'],['9414311','Pier 1, downtown waterfront'],['9414290','San Francisco shore'],['9414750','Alameda']])
+    windSource.add(new Option(place,id))
+  windSource.value=current.meta.id
+  windSource.onchange=()=>{
+    endTour()
+    switchTo(stations.find(station=>station.meta.id===windSource.value),report.t)
   }
   el('compare').onclick=()=>el('peaks').firstElementChild.click()
   function resize(){
@@ -181,7 +187,7 @@
     const lens=move?move.zoom+(focal-move.zoom)*interpolation:focal
     const reference=dayHour!=null?clamp((4-dayHour)/1.3,0,1):focus?0:clamp((.52-u)/.13,0,1)
     scene.render(camera,travel,speed,night,bearing,reference,lens)
-    placeLandmarks(camera,lens,speed,bearing,camera.eye[0]<1600)
+    placeLandmarks(camera,lens)
     lastView=camera
     lastZoom=lens
     dirty=false
@@ -296,12 +302,41 @@
   window.addEventListener('resize',resize)
   el('about').addEventListener('click',()=>{endTour();playing=false;label()})
   viewButton.onclick=toggle
+  function openLinkedView(){
+    const state=readView()
+    const station=stations.find(s=>s.meta.id===state.get('station'))||current
+    const minute=state.has('t')?Number(state.get('t')):NaN
+    if(minute>=0&&minute<=1440)switchTo(station,minute)
+    else if(station!==current)switchTo(station)
+    const view=state.get('view')
+    if(!view)return
+    if(view==='bay'){if(!theater.hidden)toggle();return}
+    if(theater.hidden)toggle()
+    const linked=landmarks.find(({landmark})=>landmark.id===view)
+    const position=state.has('at')?Number(state.get('at')):NaN
+    if(linked)linked.shortcut.click()
+    else if(view==='route'&&position>=0&&position<=1000)seek(position/1000)
+    else if(view==='day'&&position>=0&&position<=24){seek(u);dayHour=position;label()}
+  }
+  el('share').onclick=()=>{
+    const state={station:current.meta.id,t:report.t}
+    if(theater.hidden)state.view='bay'
+    else if(focus)state.view=focus.id
+    else if(dayHour!=null){state.view='day';state.at=dayHour.toFixed(2)}
+    else{state.view='route';state.at=Math.round(u*1000)}
+    endTour()
+    stop()
+    shareView(el('share'),state,'Windline · San Francisco storm replay')
+  }
   base.decode().then(()=>{
     scene=createScene(gl,base)
     showFlight(true)
     loading.hidden=true
     theater.setAttribute('aria-busy','false')
     viewButton.disabled=false
+    openLinkedView()
+    window.addEventListener('hashchange',openLinkedView)
+    el('share').disabled=false
   }).catch(error=>{
     console.error(error)
     fallBackToBayMap()

@@ -19,7 +19,7 @@ function rasterizeFlowFootprints(gridSize, spacing, [east,south], footprints){
   return Uint8Array.from({length:gridSize*gridSize},(_,i)=>pixels[4*i+3]<128)
 }
 const districtFootprints=cityData.buildings.filter(building=>building.height>=10).map(building=>building.rings)
-const openCell=rasterizeFlowFootprints(size,step,[0,0],districtFootprints)
+let openCell,basis
 
 // Linear Laplace equation: solve east and south once, then superpose.
 // Fixed outer potential, zero normal flux on solid faces.
@@ -68,13 +68,19 @@ function solve(size,openCell) {
   }
   return {basis,residual,potentials:[east,south]}
 }
-const {basis,residual,potentials} = solve(size,openCell)
+// Only the two district pages need this 2D field, so solve it on first use.
+function prepareDistrict(){
+  if(basis)return
+  openCell=rasterizeFlowFootprints(size,step,[0,0],districtFootprints)
+  basis=solve(size,openCell).basis
+}
 function cell(x,y) {
   if (Math.max(Math.abs(x),Math.abs(y)) >= (half-1)*step) return -1
   return Math.floor(x/step+half)+size*Math.floor(y/step+half)
 }
 
 function paths(degrees) {
+  prepareDistrict()
   const angle = degrees*Math.PI/180
   const u = -Math.sin(angle), v = Math.cos(angle)
   const tracks = []

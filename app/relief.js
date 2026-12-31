@@ -1,21 +1,18 @@
 // Build the display surface once. The wind vectors are linear combinations
-// of the same two Laplace solutions used by the district tracers.
-function reliefGrid(n,spacing,mask,fields,potentials){
-  // Integrate flux across cell faces to obtain streamfunction at corners.
-  // An impermeable face transports zero flow. Its endpoints share a value.
-  function stream(p){
-    const psi=new Float32Array(n*n)
-    for(let y=1;y<n-1;y++){
-      const left=y*n
-      psi[left]=psi[left-n]+(mask[left]&&mask[left+1]?p[left+1]-p[left]:0)
-      for(let x=1;x<n-1;x++){
-        const j=left+x
-        psi[j]=psi[j-1]-(mask[j]&&mask[j+n]?p[j+n]-p[j]:0)
-      }
-    }
-    return psi
+// of the two precomputed 3D solutions in airflow.js.
+function unpackAirflow({size,scale,lineScale,open,values}){
+  const bytes=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0))
+  const bits=bytes(open),packed=new Int16Array(bytes(values).buffer),count=size*size
+  const mask=Uint8Array.from({length:count},(_,j)=>bits[j>>3]>>(j&7)&1)
+  const basis=new Float32Array(count*4),lines=[new Float32Array(count),new Float32Array(count)]
+  for(let j=0;j<count;j++){
+    for(let c=0;c<4;c++)basis[4*j+c]=packed[c*count+j]*scale
+    for(let c=0;c<2;c++)lines[c][j]=packed[(4+c)*count+j]*lineScale
   }
-  const east=stream(potentials[0]),south=stream(potentials[1])
+  return {mask,basis,lines}
+}
+// The lines are fitted corner values, used only to draw flow direction.
+function reliefGrid(n,spacing,mask,fields,[east,south]){
   // Smooth only the display geometry with a separable cubic B-spline.
   // Zeros inside the obstacle taper the surface down to the walls.
   const stride=9,m=2*(n-6)+1
@@ -123,42 +120,15 @@ function createRelief(gl,program,geometry,cameraCode){
     }`)
   // One connected domain covers the western waterfront, downtown and Nob Hill.
   // Use the same 8 m grid throughout so the field has no seams between views.
-  const origin=[-100,155],gridSize=282,spacing=8
-  const footprints=skyline.buildings.map(([,outline])=>[outline])
-  const mask=rasterizeFlowFootprints(gridSize,spacing,origin,[...districtFootprints,...footprints])
-  const fields=solve(gridSize,mask)
-  const {data,indices}=reliefGrid(gridSize,spacing,mask,fields.basis,fields.potentials)
+  const {origin,size:gridSize,cell:spacing}=airflow
+  const {mask,basis,lines}=unpackAirflow(airflow)
+  const {data,indices}=reliefGrid(gridSize,spacing,mask,basis,lines)
   const mesh=geometry(9,[2,4,2,1],0)
   gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW)
   const outer=gridSize*spacing/2-24, inner=outer-210
-  // Sample at 12 m intervals in the most built-up portion for a single
-  // on-screen marker. Exclude solids and the outer display taper.
-  const samples=[]
-  const side=2*(gridSize-6)+1
-  for(let row=0;row<side;row+=3)for(let col=0;col<side;col+=3){
-    const i=(row*side+col)*9
-    if(data[i+8]>=.55 && Math.max(Math.abs(data[i]),Math.abs(data[i+1]))<inner)samples.push(i)
-  }
-  function hotspots(speed,degrees,project){
-    const angle=degrees*Math.PI/180
-    const x=-Math.sin(angle)*speed,y=Math.cos(angle)*speed
-    let best=null,bestSpeed=23
-    for(const i of samples){
-      const vx=data[i+2]*x+data[i+4]*y,vy=data[i+3]*x+data[i+5]*y
-      const squared=vx*vx+vy*vy
-      if(squared<=bestSpeed*bestSpeed)continue
-      const value=Math.sqrt(squared)
-      const height=1+47+16*(1-Math.exp(-(value-20)*.147))
-      const point=project([data[i]+origin[0],data[i+1]+origin[1],height+3])
-      if(!point)continue
-      bestSpeed=value
-      best=point
-    }
-    return best
-  }
-  return {shader,hotspots,draw(speed,degrees,travel){
+  return {shader,draw(speed,degrees,travel){
     gl.uniform2fv(gl.getUniformLocation(shader,'patchOrigin'),origin)
     gl.uniform2f(gl.getUniformLocation(shader,'patchEdge'),inner,outer)
     gl.uniform1f(gl.getUniformLocation(shader,'travel'),travel)
